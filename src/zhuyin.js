@@ -180,8 +180,14 @@ export function toZhuyin(text, { encodeSafe = false } = {}) {
   if (vowel === "" && consonant === "\u3107") { vowel = "\u31ac"; consonant = ""; }
   if (vowel === "" && consonant === "\u312b") { vowel = "\u31ad"; consonant = ""; }
   if (vowel === "\u3125" && consonant === "") vowel = "\u31ad";
-  if ((consonant + vowel).endsWith("\u31ad") && (consonant + vowel).slice(-2, -1) === "\u3127") {
-    vowel = vowel.replace("\u31ad", "\u3125");
+  const cv = consonant + vowel;
+  const prev = cv.slice(-2, -1);
+  if (
+    vowel.endsWith("\u31ad") &&
+    prev.length > 0 &&
+    "\u3127\u3128\u31a8\u311a\u311b\u311c\u311d\u311e\u31a4\u3120\u31a6".includes(prev)
+  ) {
+    vowel = vowel.slice(0, -1) + "\u3125";
   }
   if (consonant.endsWith("\u3127") && vowel === "\u3123\u3123") {
     consonant = consonant.slice(0, -1);
