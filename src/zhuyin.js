@@ -25,7 +25,7 @@ const REV_INITIALS = buildReverse(ZHUYIN_INITIALS);
 REV_INITIALS.push(["\u3110", "ts"], ["\u3111", "tsh"], ["\u3112", "s"], ["\u31a2", "j"]);
 REV_INITIALS.sort((a, b) => b[0].length - a[0].length);
 const REV_VOWELS = buildReverse(ZHUYIN_VOWELS);
-REV_VOWELS.push(["\u3125", "ng"]);
+REV_VOWELS.push(["\u311d\u31ad", "eng"], ["\u3125", "ng"]);
 REV_VOWELS.sort((a, b) => b[0].length - a[0].length);
 const REV_TONES = buildReverseTones();
 

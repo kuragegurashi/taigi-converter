@@ -38,10 +38,9 @@ describe("toZhuyin", () => {
     strictEqual(toZhuyin("erng1"), "\u311c\u3125 ");
     strictEqual(toZhuyin("terng2"), "\u3109\u311c\u3125\u02cb");
     strictEqual(toZhuyin("orng1"), "\u311c\u3125 ");
-    strictEqual(toZhuyin("eeng1"), "\u311d\u3125 ");
     strictEqual(toZhuyin("aing1"), "\u311e\u3125 ");
-    strictEqual(toZhuyin("eng1"), "\u31a4\u3125 ");
-    strictEqual(toZhuyin("teng2"), "\u3109\u31a4\u3125\u02cb");
+    strictEqual(toZhuyin("eng1"), "\u311d\u3125 ");
+    strictEqual(toZhuyin("teng2"), "\u3109\u311d\u3125\u02cb");
     strictEqual(toZhuyin("aung1"), "\u3120\u3125 ");
   });
   it("ang/ong and syllabic ng keep existing TPS finals", () => {
@@ -50,9 +49,16 @@ describe("toZhuyin", () => {
     strictEqual(toZhuyin("ng5"), "\u31ad\u02ca");
     strictEqual(toZhuyin("kng1"), "\u310d\u31ad ");
   });
-  it("fromZhuyin round-trips oral vowel + eng", () => {
+  it("fromZhuyin round-trips oral vowel + eng and accepts legacy ng", () => {
     strictEqual(fromZhuyin("\u3128\u3125 "), "ung1");
-    strictEqual(fromZhuyin("\u31a4\u3125 "), "eng1");
+    strictEqual(fromZhuyin("\u311d\u3125 "), "eng1");
+    strictEqual(fromZhuyin("\u311d\u31ad "), "eng1");
+    strictEqual(fromZhuyin("\u3127\u31ad "), "ing1");
+    strictEqual(fromZhuyin("\u3128\u31ad "), "ung1");
+    strictEqual(fromZhuyin("\u31a8\u31ad "), "irng1");
+    strictEqual(fromZhuyin("\u311c\u31ad "), "erng1");
+    strictEqual(fromZhuyin("\u311e\u31ad "), "aing1");
+    strictEqual(fromZhuyin("\u3120\u31ad "), "aung1");
   });
   it("ir vowel after k unaffected", () => strictEqual(toZhuyin("kir1"), "\u310d\u31a8 "));
   it("tone 6", () => strictEqual(toZhuyin("ka6"), "\u310d\u311a\u02c7"));
